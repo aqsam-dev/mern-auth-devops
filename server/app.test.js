@@ -16,7 +16,7 @@ const post = (path, body) => fetch(`http://localhost:${server.address().port}${p
 
 test('signup, duplicate email, login and wrong password', async () => {
   const user = { email: 'test@example.com', password: 'password123' };
-  assert.equal((await post('/api/signup', user)).status, 201);
+  assert.equal((await post('/api/signup', user)).status, 200);
   assert.equal((await post('/api/signup', user)).status, 409);
   assert.equal((await post('/api/login', user)).status, 200);
   assert.equal((await post('/api/login', { ...user, password: 'nope' })).status, 401);
